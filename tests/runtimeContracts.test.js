@@ -29,6 +29,14 @@ test('Runtime Contracts — Validación de Coordenadas GPS (WGS84)', () => {
   assert.equal(santiago.valid, true);
   assert.equal(santiago.data.lat, -33.4489);
 
+  // Validación real en latitud austral extrema (Punta Arenas, Chile) y ártica (WGS84 completo)
+  const puntaArenas = sanitizeAndValidateCoordinates(-53.1638, -70.9171);
+  assert.equal(puntaArenas.valid, true);
+  assert.equal(puntaArenas.data.lat, -53.1638);
+
+  const arctic = sanitizeAndValidateCoordinates(82.5, -62.3);
+  assert.equal(arctic.valid, true);
+
   const corrupted = sanitizeAndValidateCoordinates(999, 'NaN');
   assert.equal(corrupted.valid, false);
   assert.equal(corrupted.data.lat, 90); // Clamped
